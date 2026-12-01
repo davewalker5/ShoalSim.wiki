@@ -1,6 +1,6 @@
 # ShoalSim
 
 - [[Home]]
-- [[The-Model]]
-- [[Live-Behavioural-Monitoring]]
-- [[Run-Recording]]
+- [[The-Model|The Model]]
+- [[Live-Behavioural-Monitoring|Live Behavioural Modelling]]
+- [[Run-Recording|Live Recording]]
