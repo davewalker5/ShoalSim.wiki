@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams)/shoal-sim.png"
+  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/shoal-sim.png"
        alt="ShoalSim displaying 100 simulated fish exhibiting milling behaviour"
        width="100%">
   <br>
