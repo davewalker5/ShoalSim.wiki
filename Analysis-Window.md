@@ -47,7 +47,7 @@ The samples show the data that is charted on the _Time Series_ tab of the Analys
        alt="The analysis window 'replay' tab"
        width="100%">
   <br>
-  <em></em>
+  <em>The analysis window 'replay' tab</em>
 </p>
 
 The _Replay_ tab allows the user to replay the current run recording, showing the state of the population at each sampling point. As the recording is played, a vertical marker moves along the time series chart to indicate the current position. Similarly, clicking on a point on the chart updates the _Replay_ tab to show the state of the population at that point.
