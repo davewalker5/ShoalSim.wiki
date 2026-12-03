@@ -18,6 +18,7 @@ The analysis window is opened using the _Analysis_ option on the main window too
 | ------------------- | ------------------------------------------------------------------------------------------------ |
 | Time series         | Graphical representation of behavioural measurements over simulation time                        |
 | Samples             | Tabular representation of the calculated behavioural measurements at individual recorded samples |
+| Replay              | Visual replay of the recorded simulation, synchronised with the time series chart                |
 | Summary statistics  | Statistical summary of behavioural measurements across the recorded simulation                   |
 | Simulation Settings | The simulation configuration associated with the recording                                       |
 | Recording Metadata  | Information describing the recording itself                                                      |
@@ -38,6 +39,18 @@ The _Samples_ tab contains one row per recorded sample, with the following colum
 - Close encounters (pairs)
 
 The samples show the data that is charted on the _Time Series_ tab of the Analysis window.
+
+## The Replay Tab
+
+<p align="center">
+  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-replay.png"
+       alt="The analysis window 'replay' tab"
+       width="100%">
+  <br>
+  <em></em>
+</p>
+
+The _Replay_ tab allows the user to replay the current run recording, showing the state of the population at each sampling point. As the recording is played, a vertical marker moves along the time series chart to indicate the current position. Similarly, clicking on a point on the chart updates the _Replay_ tab to show the state of the population at that point.
 
 ### Summary Statistics Tab
 
