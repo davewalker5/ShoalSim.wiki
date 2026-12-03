@@ -23,7 +23,14 @@ The analysis window is opened using the _Analysis_ option on the main window too
 | Simulation Settings | The simulation configuration associated with the recording                                       |
 | Recording Metadata  | Information describing the recording itself                                                      |
 
-It provides control over the _encounter threshold_, that specifies the distance, expressed in body lengths (BL), below which a pair of individuals is considered to be involved in a close encounter. This parameter controls the sensitivity of the close encounter measurement.
+### Analysis Settings
+
+The _Settings_ button opens a dialog allowing the user to configure the parameters used during analysis of the recorded simulation:
+
+| Setting                  | Description                                                                                                                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Encounter threshold (BL) | The distance below which a pair of individuals is considered to be involved in a close encounter                                                                                        |
+| Group distance (BL)      | The maximum distance at which two individuals are considered to be spatially connected. This parameter controls the identification of spatially connected groups within the population. |
 
 ### Samples Tab
 
@@ -44,13 +51,23 @@ The samples show the data that is charted on the _Time Series_ tab of the Analys
 
 <p align="center">
   <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-replay.png"
-       alt="The analysis window 'replay' tab"
+       alt="Analysis window displaying the Replay tab, with dashed boundaries illustrating spatially connected groups of fish"
        width="100%">
   <br>
-  <em>The analysis window 'replay' tab</em>
+  <em>Analysis window displaying the Replay tab, with dashed boundaries illustrating spatially connected groups of fish</em>
 </p>
 
 The _Replay_ tab allows the user to replay the current run recording, showing the state of the population at each sampling point. As the recording is played, a vertical marker moves along the time series chart to indicate the current position. Similarly, clicking on a point on the chart updates the _Replay_ tab to show the state of the population at that point.
+
+The spatial extent of connected groups of fish is highlighted using dashed boundary around the group. Identification of spatial groups is described below.
+
+### Spatial Group Identification
+
+Group membership is determined using the _group distance_ parameter configured in the analysis settings dialog is likely to change through the course of the simulation.
+
+If an individual is connected to a second individual, which is itself connected to a third, all three individuals belong to the same group, even if the first and third individuals are separated by more than the configured group distance. Spatial grouping therefore describes the arrangement of individuals and doesn't imply that all the members of a group are engaged in coordinated behaviour.
+
+The identification accounts for the boundary conditions of the recorded simulation so that in a periodic environment individuals located near opposite edges of the simulation may belong to the same spatial group.
 
 ### Summary Statistics Tab
 
