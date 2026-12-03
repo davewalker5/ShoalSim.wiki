@@ -24,6 +24,69 @@ The analysis window is opened using the _Analysis_ option on the main window too
 
 It provides control over the _encounter threshold_, that specifies the distance, expressed in body lengths (BL), below which a pair of individuals is considered to be involved in a close encounter. This parameter controls the sensitivity of the close encounter measurement.
 
+### Samples Tab
+
+The _Samples_ tab contains one row per recorded sample, with the following columns:
+
+- Simulation step
+- Simulation time (s)
+- Polarisation (unitless)
+- Rotational order (unitless)
+- Mean nearest-neighbour distance (BL)
+- Radius of gyration (BL)
+- Mean speed (BL/s)
+- Close encounters (pairs)
+
+The samples show the data that is charted on the _Time Series_ tab of the Analysis window.
+
+### Summary Statistics Tab
+
+The _Summary Statistics_ tab contains one row per metric, providing:
+
+- Number of valid measurements
+- Number of unavailable measurements
+- Minimum
+- Maximum
+- Mean
+- Median
+- Standard deviation (SD)
+
+These statistics provide a concise quantitative description of the collective behaviour exhibited during the recorded simulation and facilitate comparison between simulation runs.
+
+### Simulation Settings Tab
+
+The _Simulation Settings_ tab contains the simulation settings associated with the recording, including:
+
+- Population size
+- Repulsion, orientation and attraction zone radii
+- Swimming speed and maximum turning rate
+- Field of view and angular noise
+- Simulation environment dimensions and boundary conditions
+- Initial heading configuration
+- Random seed
+- Simulation time step
+
+They provide context in which the behaviour developed.
+
+### Recording Metadata Tab
+
+The _Recording Metadata_ tab contains information describing the recording and its analysis, including:
+
+- Source recording filename
+- SHA-256 checksum of the source recording
+- Population size and random seed
+- Simulation time step
+- Recording sample interval, expressed in simulation steps and seconds
+- Recorded simulation step and time ranges
+- Number of recorded samples
+- Model version
+- Recording schema version
+- Metrics version
+- Encounter threshold
+- Recording coverage information
+
+The SHA-256 checksum provides a means of verifying the identity and integrity of the source recording independently of its filename.
+
 ## Example — Development of Collective Organisation
 
 The screenshot at the head of this page illustrates changes in polarisation and rotational order over approximately 65 of a simulation run using the "Milling" preset.
@@ -46,3 +109,14 @@ The example demonstrates several important characteristics of emergent collectiv
 - Different forms of collective organisation may develop concurrently
 - Changes in collective organisation may occur relatively abruptly
 - Parameters that favour a particular collective behaviour do not necessarily result in its immediate or uninterrupted establishment
+
+## Exporting Analysis Data
+
+The _Export_ button at the top of the Analysis window allows the results of the analysis to be exported to an XLSX workbook. The resulting XLSX file contains four worksheets, corresponding to the tabular data tabs in the Analysis window:
+
+| Worksheet           | Contents                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| Samples             | Individual metrics calculated at each recorded sample                                       |
+| Summary Statistics  | Descriptive statistics calculated for each metric across the recording                      |
+| Simulation Settings | The simulation settings associated with the recording                                       |
+| Recording Metadata  | Information describing the source recording, sampling characteristics and analysis settings |
