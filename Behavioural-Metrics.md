@@ -22,7 +22,18 @@ The behavioural metrics are:
 
 Distances are expressed in body lengths (BL), with speeds expressed in body lengths per second (BL/s).
 
-### Polarisation
+## Scientific Provenance
+
+The implemented metrics are grounded in established approaches to the quantitative analysis of collective animal behaviour:
+
+1. _Polarisation_ and _rotational order_ correspond to the collective order parameters used by Couzin et al. <sup>[1]</sup> to characterise emergent behavioural states, including swarming, milling and coordinated directional movement
+2. Their applicability to real fish schools has subsequently been demonstrated through empirical research <sup>[2]</sup>
+3. _Mean nearest-neighbour distance_ and _radius of gyration_ are established measures of local spatial organisation and overall group dispersion respectively, whilst mean speed provides a conventional kinematic measure of individual movement at the population level <sup>[3, 4]</sup>
+4. The _close encounters_ metric is an application-specific measure of proximity between individuals, based on a configurable separation threshold, rather than a direct measure of physical collisions or distinct encounter events
+
+Together, the metrics provide a scientifically grounded framework for investigating the directional, rotational, spatial and movement characteristics of simulated fish populations.
+
+## Polarisation
 
 _Polarisation_ measures the extent to which individual fish are moving in the same direction and is calculated as the magnitude of the mean unit heading vector across the population, with values in the range 0.0 to 1.0:
 
@@ -38,7 +49,7 @@ High polarisation is characteristic of coordinated directional schooling but low
 - A coherently rotating shoal may exhibit very low polarisation because individuals may move in different directions around the group centre
 - Multiple internally aligned schools moving in different directions may produce a low whole-population polarisation value
 
-### Rotational Order
+## Rotational Order
 
 Rotational order measures the extent to which fish are moving coherently around the population's spatial centre. For each individual fish, two directions can be established relative to the population centre:
 
@@ -76,7 +87,7 @@ High rotational order combined with low polarisation is characteristic of cohere
 
 Rotational order depends on the availability of a meaningful population centre. Where such a centre cannot be determined unambiguously, the measurement may be unavailable.
 
-### Mean Nearest-Neighbour Distance and Close Encounters
+## Mean Nearest-Neighbour Distance and Close Encounters
 
 Mean nearest-neighbour distance, expressed in body lengths (BL), measures the average distance between each individual fish and its closest neighbouring fish and provides an indication of the local spacing of individuals within the population:
 
@@ -87,7 +98,7 @@ This metric describes local spacing rather than the overall extent of the popula
 
 The related close encounters metric measures the number of distinct pairs of fish whose separation is below a defined distance threshold.
 
-### Radius of Gyration
+## Radius of Gyration
 
 Radius of gyration measures the overall spatial spread of the population around its centre. For each individual fish, the distance between its position and the population centre is calculated before calculating the characteristic radius describing the spatial extent of the population using their _root mean square (RMS)_.
 
@@ -112,7 +123,7 @@ Radius of gyration differs from mean nearest-neighbour distance as its focus is 
 
 As with rotational order, radius of gyration requires a population centre and will be unavailable where such a centre can't be determined.
 
-### Mean Speed
+## Mean Speed
 
 Mean speed measures the mean fish speed across the population, expressed in body lengths per second (BL/s).
 
@@ -129,3 +140,10 @@ The metrics are complementary and should be considered in combination rather tha
 | Coordinated schooling | High                               | Generally low           | Individuals aggregate and move in a common direction          |
 | Coherent milling      | Low                                | High                    | Individuals rotate around a common centre                     |
 | Fragmented population | Variable                           | Variable or unavailable | Multiple spatially separated groups                           |
+
+## References
+
+1. Couzin, I. D., Krause, J., James, R., Ruxton, G. D. & Franks, N. R. (2002). _Collective memory and spatial sorting in animal groups._ Journal of Theoretical Biology, 218(1), 1–11. [https://doi.org/10.1006/jtbi.2002.3065](https://doi.org/10.1006/jtbi.2002.3065)
+2. Tunstrøm, K., Katz, Y., Ioannou, C. C., Huepe, C., Lutz, M. J. & Couzin, I. D. (2013). _Collective states, multistability and transitional behavior in schooling fish._ PLOS Computational Biology, 9(2), e1002915. [https://doi.org/10.1371/journal.pcbi.1002915](https://doi.org/10.1371/journal.pcbi.1002915)
+3. Lopez, U., Gautrais, J., Couzin, I. D. & Theraulaz, G. (2012). _From behavioural analyses to models of collective motion in fish schools._ Interface Focus, 2(6), 693–707. [https://doi.org/10.1098/rsfs.2012.0033](https://doi.org/10.1098/rsfs.2012.0033)
+4. Xue, T., Li, X., Lin, G., Escobedo, R., Han, Z., Chen, X. et al. (2023). _Tuning social interactions' strength drives collective response to light intensity in schooling fish._ PLOS Computational Biology, 19(11), e1011636. [https://doi.org/10.1371/journal.pcbi.1011636](https://doi.org/10.1371/journal.pcbi.1011636)
