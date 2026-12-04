@@ -14,7 +14,7 @@ For more information on the available metrics, see the section on [[Behavoural M
 
 ## Example — Milling Preset
 
-The following live metric values are taken from a simulation run using the "Milling" preset, captured at approximately 50 seconds into the simulation:
+The screenshot shows a simulation using the _Milling_ preset, paused at step 1013 (50.650 s). With the default measurement interval of 10 steps, the live cards show the most recent measurements, taken at step 1010 (50.500 s). Each reading describes the whole population at that measurement step.
 
 | Metric                          | Value     |
 | ------------------------------- | --------- |
@@ -25,13 +25,6 @@ The following live metric values are taken from a simulation run using the "Mill
 | Mean speed                      | 3.00 BL/s |
 | Close encounters                | 16 pairs  |
 
-The low polarisation value indicates that there is little overall directional agreement across the population and the low rotational order indicates limited coherent rotation about the population centre, although as the screenshot at the head of this page illustrates the population was divided into multiple groups with identifiable rotational organisation within those groups.
+The polarisation of 0.024 indicates little overall agreement in the fish's headings and the rotational order of 0.007 indicates weak net tangential alignment about the population centre yet the viewport shows several apparent local mills. A separate group calculation at step 1010, using a 5 BL group distance, found four groups with rotational order ranging from 0.770 to 0.875 about their own centres. This is consistent with local milling at that instant.
 
-The combination of low mean nearest-neighbour distance and relatively high radius of gyration is informative as it indicates that:
-
-- Individuals are generally positioned relatively close to their nearest neighbours
-- The population as a whole remains distributed across a larger area
-
-Both are consistent with the emergence of the multiple local aggregations seen in the screenshot.
-
-The example illustrates that a population may exhibit considerable local organisation without exhibiting strong whole-population directional or rotational order.
+The mean nearest-neighbour distance of 1.34 BL describes local spacing and the radius of gyration of 29.31 BL describes how far the fish are spread around the population centre, with both calculations taking into account the arena's wraparound boundaries. The combination of close neighbours and a widely spread population is consistent with the local aggregations visible in the screenshot.
