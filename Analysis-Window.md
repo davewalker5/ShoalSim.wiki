@@ -187,14 +187,31 @@ At 50 s, the whole-population rotational order of 0.020 indicates weak net tange
 
 ## Exporting Analysis Data
 
-The _Export_ button at the top of the Analysis window allows the results of the whole-population analysis to be exported to an XLSX workbook containing the following tabs:
+To export the analysis data to an XLSX workboot:
 
-| Worksheet | Contents                                                                                    |
-| --------- | ------------------------------------------------------------------------------------------- |
-| Samples   | Individual metrics calculated at each recorded sample                                       |
-| Summary   | Descriptive statistics calculated for each metric across the recording                      |
-| Settings  | The simulation settings associated with the recording                                       |
-| Metadata  | Information describing the source recording, sampling characteristics and analysis settings |
+- Select the _Export_ option in the analysis window
+- A dialog is displayed allowing you to select which datasets should be exported
+- Choose at least one dataset to export and click _OK_
+- Select the file location and name
+
+The following table summarises the tabs in the exported file:
+
+| Worksheet         | Contents                                                                                                                          | Included when                                                     |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Samples           | Whole-population measurements at each recorded sample                                                                             | Whole-population measurements is selected                         |
+| Summary           | Descriptive statistics for each whole-population metric across the recording                                                      | Whole-population measurements is selected                         |
+| Groups            | One row per identified group at each recorded sample, with its size and behavioural measurements                                  | Individual group measurements is selected                         |
+| Spatial Structure | Population size, group and singleton counts, grouped percentage and group sizes at each recorded sample                           | Population structure and aggregate group measurements is selected |
+| Population  | Group-weighted and individual-weighted measurements and the total number of within-group close encounters at each recorded sample | Population structure and aggregate group measurements is selected |
+| Settings          | Simulation settings associated with the recording                                                                                 | Always                                                            |
+| Metadata          | Source recording details, including its checksum, sampling characteristics, analysis thresholds and selected datasets             | Always                                                            |
+
+### Notes
+
+- Group IDs apply only within a given sample, so G1 can refer to different groups at different samples
+- The sample index should be used to match rows across worksheets
+- A sample with no identified groups has no rows in Groups but will still have records in the _Spatial Structure_ and _Group Aggregates_ tabs, when those worksheets are included
+- Unavailable measurements appear as blank cells
 
 ## References
 
