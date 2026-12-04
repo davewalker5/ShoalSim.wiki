@@ -40,6 +40,8 @@ The application uses radius of gyration to describe how far the fish are spread 
 
 _Close encounters_ is a _ShoalSim_ metric. At each sample it counts distinct pairs of fish whose separation is below a configurable threshold. A pair that stays close across several samples can contribute to the count at each one.
 
+It should also be noted that group membership is an analytical construct, arising from the choice of analytical parameters, rather than an intrinsic property of the simulated individuals. The resulting measurements therefore characterise emergent collective organisation under a specified analytical parameter set, rather than establishing an objectively unique partitioning of the population or a biologically validated definition of a shoal.
+
 ## Polarisation
 
 _Polarisation_ measures directional agreement at a single sample. It is the magnitude of the mean unit heading vector across the population or group, with values in the range 0.0 to 1.0.
