@@ -1,6 +1,4 @@
-_ShoalSim_ calculates six behavioural metrics that provide quantitative descriptions of the movement, spatial organisation and collective behaviour of the simulated fish population as a whole, calculated at a given time step.
-
-Individual measurements describe the behavioural of the population at a particular step and examining how they change over time provides insights into the emergence, persistence and breakdown of collective behaviours, as well as transitions between different states.
+_ShoalSim_ calculates six behavioural metrics describing the movement, spatial organisation and collective behaviour of simulated fish at a given time step. Comparing successive samples helps examine the emergence, persistence and breakdown of collective organisation and transitions between behavioural states.
 
 The metrics are used in two contexts:
 
@@ -11,31 +9,43 @@ The metrics are used in two contexts:
 
 The behavioural metrics are:
 
-| Metric                          | Units | Purpose                                                 |
-| ------------------------------- | ----- | ------------------------------------------------------- |
-| Polarisation                    | 0–1   | Measures directional agreement                          |
-| Rotational order                | 0–1   | Measures coherent rotational movement                   |
-| Mean nearest-neighbour distance | BL    | Measures local spacing between individuals              |
-| Radius of gyration              | BL    | Measures the spatial spread of the population           |
-| Mean speed                      | BL/s  | Describes the average speed of individuals              |
-| Close encounters                | Pairs | Measures the number of closely positioned pairs of fish |
+| Metric                          | Units          | Purpose                                                 |
+| ------------------------------- | -------------- | ------------------------------------------------------- |
+| Polarisation                    | Unitless (0–1) | Measures directional agreement                          |
+| Rotational order                | Unitless (0–1) | Measures net tangential alignment                       |
+| Mean nearest-neighbour distance | BL             | Measures local spacing between individuals              |
+| Radius of gyration              | BL             | Measures the spatial spread of the population           |
+| Mean speed                      | BL/s           | Describes the average speed of individuals              |
+| Close encounters                | Pairs          | Measures the number of closely positioned pairs of fish |
 
 Distances are expressed in body lengths (BL), with speeds expressed in body lengths per second (BL/s).
 
+Distance-based metrics respect the simulation boundaries. When using enclosed boundaries, pair distances are ordinary straight-line distances and the centre is the arithmetic mean of fish positions while. If period boundaries are selected, pair distances use the shortest separation across the wraparound edges.
+
+If there is no unique periodic centre, rotational order and radius of gyration are unavailable.
+
+Group measurements apply these same conventions to each group's members.
+
 ## Scientific Provenance
 
-The implemented metrics are grounded in established approaches to the quantitative analysis of collective animal behaviour:
+Couzin et al. used polarisation and angular momentum about the group centre to distinguish swarming, milling and coordinated directional movement in a simulation. In their angular momentum equation, each fish's contribution depends on its distance from the centre as well as its heading. For two fish with the same tangential alignment, a fish twice as far from the centre contributes twice as much. <sup>[1]</sup>
 
-1. _Polarisation_ and _rotational order_ correspond to the collective order parameters used by Couzin et al. <sup>[1]</sup> to characterise emergent behavioural states, including swarming, milling and coordinated directional movement
-2. Their applicability to real fish schools has subsequently been demonstrated through empirical research <sup>[2]</sup>
-3. _Mean nearest-neighbour distance_ and _radius of gyration_ are established measures of local spatial organisation and overall group dispersion respectively, whilst mean speed provides a conventional kinematic measure of individual movement at the population level <sup>[3, 4]</sup>
-4. The _close encounters_ metric is an application-specific measure of proximity between individuals, based on a configurable separation threshold, rather than a direct measure of physical collisions or distinct encounter events
+Tunstrøm et al. tracked golden shiners in a tank and used polarisation and rotational order to examine transitions between collective states. Their rotational order calculation scales the vector from the centre to each fish to unit length so fish with the same tangential alignment contribute equally wherever a tangent can be defined. They calculated both measures for each step and smoothed the resulting time series with a one-second moving average. <sup>[2]</sup>
 
-Together, the metrics provide a scientifically grounded framework for investigating the directional, rotational, spatial and movement characteristics of simulated fish populations.
+_ShoalSim_ uses simulated headings to measure polarisation and follows Tunstrøm et al.'s unit-vector formulation for rotational order. The Analysis window reports scores at individual recorded samples while the Summary tab averages the available whole-population scores across the recording and the Groups tab applies the measures to each spatially connected group at the selected sample. <sup>[[2]](#reference-2)</sup>
+
+Lopez et al. reviewed how observations of fish movement inform schooling models, including models that use fixed or variable swimming speeds. Xue et al. tracked rummy-nose tetras under different light levels and compared experimental measurements with model simulations. Their measurements included swimming speed and nearest-neighbour distance. _ShoalSim_ uses mean nearest-neighbour distance to describe local spacing at each sample. Its mean speed reflects the configured, constant swimming speed shared by all fish. <sup>[[3]](#reference-3)</sup> <sup>[[4]](#reference-4)</sup>
+
+The application uses radius of gyration to describe how far the fish are spread around their centre. The standard definition weights each squared distance by mass, giving heavier objects more influence. _ShoalSim_ gives every fish equal weight, then takes the square root of the average squared distance. <sup>[[5]](#reference-5)</sup>
+
+_Close encounters_ is a _ShoalSim_ metric. At each sample it counts distinct pairs of fish whose separation is below a configurable threshold. A pair that stays close across several samples can contribute to the count at each one.
 
 ## Polarisation
 
-_Polarisation_ measures the extent to which individual fish are moving in the same direction and is calculated as the magnitude of the mean unit heading vector across the population, with values in the range 0.0 to 1.0:
+_Polarisation_ measures directional agreement at a single sample. It is the magnitude of the mean unit heading vector across the population or group, with values in the range 0.0 to 1.0.
+
+The _Summary_ tab in the [[Analysis Window|Analysis-Window]] averages the whole-population polarisation scores across all recorded samples. Each score is calculated before averaging across samples, so a school that stays aligned while changing direction can still have a high mean polarisation.
+
 
 | Value        | Interpretation                          |
 | ------------ | --------------------------------------- |
@@ -51,7 +61,7 @@ High polarisation is characteristic of coordinated directional schooling but low
 
 ## Rotational Order
 
-Rotational order measures the extent to which fish are moving coherently around the population's spatial centre. For each individual fish, two directions can be established relative to the population centre:
+Rotational order measures how consistently fish headings align with circulation about the population or group centre at a single sample. For each fish away from the centre, two directions can be established:
 
 | Direction            | Description                                                                                             |
 | -------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -60,32 +70,34 @@ Rotational order measures the extent to which fish are moving coherently around 
 
 <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/rotational-order.svg" alt="Relationship between the radial direction, tangential direction and individual fish heading relative to the population centre" width="100%">
 
-The tangential component of the fish's unit heading vector describes how closely its direction of movement corresponds to movement around the population centre.
+The tangential component of the fish's unit heading vector measures how closely its heading aligns with the tangent about the centre.
 
 Each fish for which a tangential direction can be established contributes a signed value between −1.0 and +1.0.
 
-| Individual movement                      |         Contribution |
-| ---------------------------------------- | -------------------: |
-| Perfectly tangential, anticlockwise      |                 +1.0 |
-| Partially tangential, anticlockwise      | Between 0.0 and +1.0 |
-| Directly towards or away from the centre |                  0.0 |
-| Partially tangential, clockwise          | Between −1.0 and 0.0 |
-| Perfectly tangential, clockwise          |                 −1.0 |
+| Individual fish heading                  | Signed contribution from one fish |
+| ---------------------------------------- | --------------------------------: |
+| Perfectly tangential, anticlockwise      |                              +1.0 |
+| Partially tangential, anticlockwise      |              Between 0.0 and +1.0 |
+| Directly towards or away from the centre |                               0.0 |
+| Partially tangential, clockwise          |              Between −1.0 and 0.0 |
+| Perfectly tangential, clockwise          |                              −1.0 |
 
-The signed contributions are averaged across the applicable population and the absolute value of the resulting mean is taken to produce the rotational order measurement. Taking the absolute value means that the measurement describes the strength of coherent rotation, irrespective of whether that rotation is clockwise or anticlockwise.
+The signed contributions are averaged over all fish in the measured population or group. Fish at or numerically indistinguishable from the centre contribute zero and are included in the denominator. ShoalSim takes the absolute value only after averaging the signed contributions. This produces the rotational order score for the population or group at that sample, on a scale from 0 to 1.
 
-| Rotational order | Interpretation                                                 |
-| ---------------- | -------------------------------------------------------------- |
-| Close to 0.0     | Little coherent rotation about the population centre           |
-| Intermediate     | Partial rotational organisation                                |
-| Close to 1.0     | Strong coherent rotational movement                            |
-| 1.0              | Perfectly tangential movement in a common rotational direction |
+| Rotational order | Interpretation                                                                 |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Close to 0.0     | Weak net tangential alignment about the centre                                 |
+| Intermediate     | Partial rotational organisation                                                |
+| Close to 1.0     | Strong tangential alignment in a common rotational direction                   |
+| 1.0              | Every fish has a perfectly tangential heading in the same rotational direction |
 
 A low rotational order value does not necessarily indicate an absence of rotational movement. If approximately half the population is rotating clockwise and the other half anticlockwise, their signed contributions may cancel one another.
 
-High rotational order combined with low polarisation is characteristic of coherent milling behaviour.
+High rotational order combined with low polarisation is _consistent_ with milling <sup>[2]</sup> but successive samples should be examined to establish whether the fish actually circulate and, if so, whether the pattern persists.
 
-Rotational order depends on the availability of a meaningful population centre. Where such a centre cannot be determined unambiguously, the measurement may be unavailable.
+Rotational order is unavailable if the centre is ambiguous or if every fish is at or numerically indistinguishable from the centre. For coincident fish, rotational order is unavailable and the radius of gyration is zero.
+
+The _Summary_ tab in the [[Analysis Window|Analysis-Window]] averages the whole-population rotational order scores across all recorded samples where rotational order is available. Within a sample, _ShoalSim_ averages the signed contributions before taking the absolute value, so two fish contributing +1 and −1 give a sample score of 0. If two separate samples have signed averages of +1 and −1, each sample score is 1 and their Summary mean is 1.
 
 ## Mean Nearest-Neighbour Distance and Close Encounters
 
@@ -96,11 +108,11 @@ Mean nearest-neighbour distance, expressed in body lengths (BL), measures the av
 
 This metric describes local spacing rather than the overall extent of the population. For example, several compact but widely separated groups of fish may produce a low mean nearest-neighbour distance despite the population as a whole occupying a large area.
 
-The related close encounters metric measures the number of distinct pairs of fish whose separation is below a defined distance threshold.
+The related close encounters metric counts distinct pairs of fish whose separation is strictly below the configured threshold at the sample.
 
 ## Radius of Gyration
 
-Radius of gyration measures the overall spatial spread of the population around its centre. For each individual fish, the distance between its position and the population centre is calculated before calculating the characteristic radius describing the spatial extent of the population using their _root mean square (RMS)_.
+Radius of gyration measures the spatial spread of a population or group around its own centre. Each fish contributes equally to the _root mean square (RMS)_ of the distances to that centre <sup>[5]</sup>.
 
 <p align="center">
     <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/radius-of-gyration.svg" alt="Individual fish distances from the population centre and the resulting radius of gyration" width="100%">
@@ -131,7 +143,7 @@ In the current model, all individuals move at a common configured speed so the m
 
 ## Interpreting the Metrics
 
-The metrics are complementary and should be considered in combination rather than isolation. The following table illustrates some combinations of metrics that may be associated with recognisable collective behaviours:
+The table illustrates how combinations of measurements can support interpretations of collective behaviour. Spatial context from the "Replay" function (see [[Analysis Window|Analysis-Window]] for details) and examination of successive samples help distinguish bettween different behaviours that produce similar readings at a given instant:
 
 | Behaviour             | Polarisation                       | Rotational order        | Spatial characteristics                                       |
 | --------------------- | ---------------------------------- | ----------------------- | ------------------------------------------------------------- |
@@ -143,7 +155,8 @@ The metrics are complementary and should be considered in combination rather tha
 
 ## References
 
-1. Couzin, I. D., Krause, J., James, R., Ruxton, G. D. & Franks, N. R. (2002). _Collective memory and spatial sorting in animal groups._ Journal of Theoretical Biology, 218(1), 1–11. [https://doi.org/10.1006/jtbi.2002.3065](https://doi.org/10.1006/jtbi.2002.3065)
-2. Tunstrøm, K., Katz, Y., Ioannou, C. C., Huepe, C., Lutz, M. J. & Couzin, I. D. (2013). _Collective states, multistability and transitional behavior in schooling fish._ PLOS Computational Biology, 9(2), e1002915. [https://doi.org/10.1371/journal.pcbi.1002915](https://doi.org/10.1371/journal.pcbi.1002915)
-3. Lopez, U., Gautrais, J., Couzin, I. D. & Theraulaz, G. (2012). _From behavioural analyses to models of collective motion in fish schools._ Interface Focus, 2(6), 693–707. [https://doi.org/10.1098/rsfs.2012.0033](https://doi.org/10.1098/rsfs.2012.0033)
-4. Xue, T., Li, X., Lin, G., Escobedo, R., Han, Z., Chen, X. et al. (2023). _Tuning social interactions' strength drives collective response to light intensity in schooling fish._ PLOS Computational Biology, 19(11), e1011636. [https://doi.org/10.1371/journal.pcbi.1011636](https://doi.org/10.1371/journal.pcbi.1011636)
+1. <a id="reference-1"></a>Couzin, I. D., Krause, J., James, R., Ruxton, G. D. & Franks, N. R. (2002). _Collective memory and spatial sorting in animal groups._ Journal of Theoretical Biology, 218(1), 1–11. [https://doi.org/10.1006/jtbi.2002.3065](https://doi.org/10.1006/jtbi.2002.3065)
+2. <a id="reference-2"></a>Tunstrøm, K., Katz, Y., Ioannou, C. C., Huepe, C., Lutz, M. J. & Couzin, I. D. (2013). _Collective states, multistability and transitional behavior in schooling fish._ PLOS Computational Biology, 9(2), e1002915. [https://doi.org/10.1371/journal.pcbi.1002915](https://doi.org/10.1371/journal.pcbi.1002915)
+3. <a id="reference-3"></a>Lopez, U., Gautrais, J., Couzin, I. D. & Theraulaz, G. (2012). _From behavioural analyses to models of collective motion in fish schools._ Interface Focus, 2(6), 693–707. [https://doi.org/10.1098/rsfs.2012.0033](https://doi.org/10.1098/rsfs.2012.0033)
+4. <a id="reference-4"></a>Xue, T., Li, X., Lin, G., Escobedo, R., Han, Z., Chen, X. et al. (2023). _Tuning social interactions' strength drives collective response to light intensity in schooling fish._ PLOS Computational Biology, 19(11), e1011636. [https://doi.org/10.1371/journal.pcbi.1011636](https://doi.org/10.1371/journal.pcbi.1011636)
+5. <a id="reference-5"></a>International Union of Pure and Applied Chemistry (IUPAC). _Radius of gyration._ Compendium of Chemical Terminology (the Gold Book). [https://doi.org/10.1351/goldbook.R05121](https://doi.org/10.1351/goldbook.R05121)
