@@ -79,10 +79,6 @@ This produces two output files:
 - `results.xlsx` — the analysis workbook.
 - `density.png` — a side-by-side image of the occupancy and mean-density charts, including their respective colour scales.
 
-The density sample range is determined by the analysis preset. Its start and end sample numbers are one-based: sample 1 is the first recorded sample, which is the initial state for a recording produced by the CLI. Both endpoints must be within the number of samples in the recording. If the start or end is omitted, it defaults to the first or last recorded sample respectively.
-
-**Note:** The selected density sample range applies only to the optional density PNG. The analysis workbook covers the entire recording.
-
 ## Running simulation and analysis together
 
 To perform both stages in a single command, specify both `--simulate` and `--analyse`, together with the arguments required by each stage:
