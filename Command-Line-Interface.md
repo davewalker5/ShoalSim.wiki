@@ -1,4 +1,4 @@
-The command-line interface (CLI) supports running simulations and analysis of recorded simulation data without opening the graphical user interface. It supports three workflows:
+The command-line interface (CLI) supports running simulations and analysis of recorded simulations without using the UI. It supports three workflows:
 
 - Running a simulation and saving a run recording
 - Analysing an existing run recording and exporting the results
