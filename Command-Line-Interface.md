@@ -87,12 +87,6 @@ To perform both stages in a single command, specify both `--simulate` and `--ana
 shoalsim-cli --simulate --analyse --simulation-preset simulation.json --duration 60 --run-recording run.json --analysis-preset analysis.json --spreadsheet results.xlsx
 ```
 
-Using short-form arguments, and optionally exporting the density charts:
-
-```sh
-shoalsim-cli -S -A -p simulation.json -t 60 -r run.json -a analysis.json -o results.xlsx -d density.png
-```
-
 The simulation stage runs first and writes the run recording to `run.json`. The analysis stage then reads that newly created recording and exports the workbook and, if requested, the density image.
 
 The recording remains available for subsequent analysis independently of the original simulation.
