@@ -19,6 +19,7 @@ The analysis window is opened using the _Analysis_ option on the main window too
 | Charts     | Graphical representation of behavioural measurements over simulation time                        |
 | Samples    | Tabular representation of the calculated behavioural measurements at individual recorded samples |
 | Replay     | Visual replay of the recorded simulation, synchronised with the time series chart                |
+| Density    | Side-by-side occupancy and mean-density maps for a selected recording interval                   |
 | Groups     | Group-based behavioural measurements at the current selected sample                              |
 | Population | Comparison of whole-population and aggregate group measurements at the selected sample           |
 | Summary    | Statistical summary of whole-population measurements across recorded samples                     |
@@ -27,16 +28,24 @@ The analysis window is opened using the _Analysis_ option on the main window too
 
 ### Analysis Settings
 
-The _Settings_ button opens a dialog allowing the user to configure the parameters used during analysis of the recorded simulation:
+The _Settings_ button opens the _Analysis Settings_ dialog:
 
-| Setting                  | Description                                                                                                                                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Encounter threshold (BL) | The distance below which a pair of individuals is considered to be involved in a close encounter                                                                                        |
-| Group distance (BL)      | The maximum distance at which two individuals are considered to be spatially connected. This parameter controls the identification of spatially connected groups within the population. |
+| Section              | Settings                                                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Population behaviour | _Encounter threshold_ (BL) is the distance below which two fish count as a close encounter                                                               |
+| Spatial groups       | _Group distance_ (BL) is the maximum distance at which two fish are directly linked                                                                      |
+| Replay               | _Trajectory duration_ is the lookback in simulation seconds for each fish’s trail. It defaults to 2 s                                                    |
+| Density maps         | _Grid columns_ and _Grid rows_ set the grid resolution independently. _Start sample_ and _End sample_ select the interval using one-based sample numbers |
+
+Click _Save_ to save the current settings to a JSON analysis preset and _Load_ to restore an existing preset.
+
+If a preset omits `start_sample` or `end_sample`, then on load the values default to the first and last sample in the current recording.
+
+Click _Reset_ to restore the defaults, _OK_ to apply the current values or _Cancel_ to cancel the settings dialog without making any changes.
 
 ### Charts Tab
 
-The _Charts_ tab provides a graphical representation of whole-population behavioural measurements over the duration of the recorded simulation. The measurement selector allows the user to choose the measurements to display. Clicking on the chart selects a sample, scrolling zooms the chart, dragging pans the chart and hovering allows individual samples to be inspected. The _Reset View_ button restores the chart view.
+The _Charts_ tab provides a graphical representation of whole-population behavioural measurements over the duration of the recorded simulation. The measurement selector allows the user to choose the measurements to display. Clicking on the chart selects a sample, scrolling zooms the chart, dragging pans the chart and hovering allows individual samples to be inspected. The _Reset View_ button restores the chart view while _Export Chart_ exports the chart to a PNG format file.
 
 ### Samples Tab
 
@@ -51,7 +60,7 @@ The _Samples_ tab contains one row per recorded sample, with the following colum
 - Mean speed (BL/s)
 - Close encounters (pairs)
 
-The measurements describe the whole population. The samples show the data that is charted on the _Charts_ tab of the Analysis window.
+The measurements describe the whole population and supply the whole-population series on the _Charts_ tab.
 
 ## The Replay Tab
 
@@ -65,7 +74,19 @@ The measurements describe the whole population. The samples show the data that i
 
 The _Replay_ tab allows the user to replay the current run recording, showing the state of the population at each sampling point. As the recording is played, a vertical marker moves along the time series chart to indicate the current position. Similarly, clicking on a point on the chart updates the _Replay_ tab to show the state of the population at that point.
 
-The spatial extent of connected groups of fish is highlighted using a coloured dashed boundary around each group. Group identifiers and colours correspond to those displayed on the _Groups_ tab at the selected sample. Identification of spatial groups is described below.
+The controls to the left of the viewport toggle the overlays, as follows:
+
+| Option                            | Description                                                                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Show group boundaries             | Displays a dotted outline around each group                                                                                                                         |
+| Show group identifiers            | Displays group labels                                                                                                                                               |
+| Show group centres and directions | Displays a centre marker, group size (`N`), polarisation (`P`) and a mean heading arrow for each group. Arrow length reflects the level of agreement in the heading |
+| Show neighbour connectivity       | Displays lines joining fish that are directly connected to one another                                                                                              |
+| Show trajectories                 | Displays lines connecting successive samples for each fish, to display a trajectory                                                                                 |
+
+Use the _Zoom_ slider to magnify the viewport up to 4×, then drag the view to pan as needed.
+
+Clicking _Export View_ saves the current view as a PNG format file.
 
 ### Spatial Group Identification
 
@@ -74,6 +95,25 @@ Group membership is determined using the _group distance_ parameter configured i
 If an individual is connected to a second individual, which is itself connected to a third, all three individuals belong to the same group, even if the first and third individuals are separated by more than the configured group distance. Spatial grouping therefore describes the arrangement of individuals and doesn't imply that all the members of a group are engaged in coordinated behaviour.
 
 Group membership respects the boundary conditions of the recording such that in a simulation with periodic boundaries the shortest wrapped distance can link fish across opposite edges. A group contains at least two fish.
+
+## The Density Tab
+
+<p align="center">
+  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-density.png"
+       alt="Density tab showing occupancy and mean-density maps side by side with separate colour scales"
+       width="100%">
+  <br>
+  <em>Occupancy and mean density over the full recorded interval</em>
+</p>
+
+The _Density_ tab maps where the simulated fish were found over a selected interval onto a grid with both the interval and grid-spacing specified via the analysis settings.
+
+| Chart        | Description                                                                             |
+| ------------ | --------------------------------------------------------------------------------------- |
+| Occupancy    | The percentage of the interval during which at least one fish occupied a cell           |
+| Mean density | The time-weighted average number of fish in a cell divided by its area, in fish per BL² |
+
+Clicking on _Export charts_ saves both maps side by side to a PNG format file.
 
 ## The Groups Tab
 
@@ -187,7 +227,7 @@ At 50 s, the whole-population rotational order of 0.020 indicates weak net tange
 
 ## Exporting Analysis Data
 
-To export the analysis data to an XLSX workboot:
+To export the analysis data to an XLSX workbook:
 
 - Select the _Export_ option in the analysis window
 - A dialog is displayed allowing you to select which datasets should be exported
@@ -202,7 +242,7 @@ The following table summarises the tabs in the exported file:
 | Summary           | Descriptive statistics for each whole-population metric across the recording                                                      | Whole-population measurements is selected                         |
 | Groups            | One row per identified group at each recorded sample, with its size and behavioural measurements                                  | Individual group measurements is selected                         |
 | Spatial Structure | Population size, group and singleton counts, grouped percentage and group sizes at each recorded sample                           | Population structure and aggregate group measurements is selected |
-| Population  | Group-weighted and individual-weighted measurements and the total number of within-group close encounters at each recorded sample | Population structure and aggregate group measurements is selected |
+| Population        | Group-weighted and individual-weighted measurements and the total number of within-group close encounters at each recorded sample | Population structure and aggregate group measurements is selected |
 | Settings          | Simulation settings associated with the recording                                                                                 | Always                                                            |
 | Metadata          | Source recording details, including its checksum, sampling characteristics, analysis thresholds and selected datasets             | Always                                                            |
 
@@ -210,7 +250,7 @@ The following table summarises the tabs in the exported file:
 
 - Group IDs apply only within a given sample, so G1 can refer to different groups at different samples
 - The sample index should be used to match rows across worksheets
-- A sample with no identified groups has no rows in Groups but will still have records in the _Spatial Structure_ and _Group Aggregates_ tabs, when those worksheets are included
+- A sample with no identified groups has no rows in Groups but will still have records in the _Spatial Structure_ and _Population_ worksheets, when those worksheets are included
 - Unavailable measurements appear as blank cells
 
 ## References
