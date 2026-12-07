@@ -62,7 +62,7 @@ The _Samples_ tab contains one row per recorded sample, with the following colum
 
 The measurements describe the whole population and supply the whole-population series on the _Charts_ tab.
 
-## The Replay Tab
+### The Replay Tab
 
 <p align="center">
   <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-replay.png"
@@ -96,7 +96,7 @@ If an individual is connected to a second individual, which is itself connected 
 
 Group membership respects the boundary conditions of the recording such that in a simulation with periodic boundaries the shortest wrapped distance can link fish across opposite edges. A group contains at least two fish.
 
-## The Density Tab
+### The Density Tab
 
 <p align="center">
   <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-density.png"
@@ -115,7 +115,7 @@ The _Density_ tab maps where the simulated fish were found over a selected inter
 
 Clicking on _Export charts_ saves both maps side by side to a PNG format file.
 
-## The Groups Tab
+### The Groups Tab
 
 <p align="center">
   <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-groups.png"
@@ -129,7 +129,7 @@ The _Groups_ tab shows the behavioural metrics for each identified group at the 
 
 The group identifiers and colours correspond to those used in the _Replay_ tab at the selected sample, allowing the measured characteristics of a group to be related to its visual representation. Group identifiers are assigned independently at each sample. The same identifier at two samples may refer to different groups.
 
-## The Population Tab
+### The Population Tab
 
 <p align="center">
   <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-population.png"
@@ -149,6 +149,27 @@ The _Population_ tab compares whole-population measurements with summaries of gr
 | Within-group total  | Sums close-encounter pairs whose two members belong to the same group                                                                  |
 
 Both weighted averages include only groups with an available value for the metric and close encounters use the _Within-group total_ column in place of weighted averages. When the encounter threshold exceeds the group distance, the whole-population count can also include pairs from different groups or pairs involving isolated fish.
+
+### The Group Behaviour Tab
+
+<p align="center">
+  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/analysis-group-behaviour.png"
+       alt="Scatter plot of group and whole-population polarisation and rotational order at the selected sample"
+       width="100%">
+  <br>
+  <em>The Group Behaviour tab comparing individual groups with the whole population at the selected sample</em>
+</p>
+
+The _Group Behaviour_ tab compares the behaviour of individual groups with that of the whole population at the selected sample. The horizontal axis shows _polarisation_, which measures how closely fish agree in their heading, and the vertical axis shows _rotational order_, which measures how consistently their headings align with circulation around a centre.
+
+| Marker          | What it represents                                                                                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Coloured circle | A spatially connected group with the colour matching the group in the _Replay_ and _Groups_ tab and the area proportional to the number of fish relative to the largest group |
+| Hollow diamond  | The whole population, including isolated fish                                                                     |
+
+Groups appearing towards the lower right of the chart exhibit strong directional agreement but little rotational order while groups towards the upper left show a pattern consistent with milling.
+
+Clicking on _Export Chart_ saves the current plot as a PNG file.
 
 ### Summary Tab
 
