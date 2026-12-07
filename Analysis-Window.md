@@ -14,17 +14,18 @@ For more information on the available metrics, see the section on [[Behavioural 
 
 The analysis window is opened using the _Analysis_ option on the main window toolbar. It shows the following tabs:
 
-| View       | Description                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------------ |
-| Charts     | Graphical representation of behavioural measurements over simulation time                        |
-| Samples    | Tabular representation of the calculated behavioural measurements at individual recorded samples |
-| Replay     | Visual replay of the recorded simulation, synchronised with the time series chart                |
-| Density    | Side-by-side occupancy and mean-density maps for a selected recording interval                   |
-| Groups     | Group-based behavioural measurements at the current selected sample                              |
-| Population | Comparison of whole-population and aggregate group measurements at the selected sample           |
-| Summary    | Statistical summary of whole-population measurements across recorded samples                     |
-| Settings   | The simulation configuration associated with the recording                                       |
-| Metadata   | Information describing the recording itself                                                      |
+| View            | Description                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| Charts          | Graphical representation of behavioural measurements over simulation time                        |
+| Samples         | Tabular representation of the calculated behavioural measurements at individual recorded samples |
+| Replay          | Visual replay of the recorded simulation, synchronised with the time series chart                |
+| Density         | Side-by-side occupancy and mean-density maps for a selected recording interval                   |
+| Groups          | Group-based behavioural measurements at the current selected sample                              |
+| Population      | Comparison of whole-population and aggregate group measurements at the selected sample           |
+| Group Behaviour | Scatter plot comparing group and whole-population behaviour at the selected sample               |
+| Summary         | Statistical summary of whole-population measurements across recorded samples                     |
+| Settings        | The simulation configuration associated with the recording                                       |
+| Metadata        | Information describing the recording itself                                                      |
 
 ### Analysis Settings
 
@@ -165,7 +166,7 @@ The _Group Behaviour_ tab compares the behaviour of individual groups with that 
 | Marker          | What it represents                                                                                                                                                            |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Coloured circle | A spatially connected group with the colour matching the group in the _Replay_ and _Groups_ tab and the area proportional to the number of fish relative to the largest group |
-| Hollow diamond  | The whole population, including isolated fish                                                                     |
+| Hollow diamond  | The whole population, including isolated fish                                                                                                                                 |
 
 Groups appearing towards the lower right of the chart exhibit strong directional agreement but little rotational order while groups towards the upper left show a pattern consistent with milling.
 
