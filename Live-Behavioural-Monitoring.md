@@ -18,13 +18,13 @@ The screenshot shows a simulation using the _Milling_ preset, paused at step 101
 
 | Metric                          | Value     |
 | ------------------------------- | --------- |
-| Polarisation                    | 0.024     |
-| Rotational order                | 0.007     |
-| Mean nearest-neighbour distance | 1.34 BL   |
-| Radius of gyration              | 29.31 BL  |
+| Polarisation                    | 0.064     |
+| Rotational order                | 0.014     |
+| Mean nearest-neighbour distance | 1.47 BL   |
+| Radius of gyration              | 29.29 BL  |
 | Mean speed                      | 3.00 BL/s |
-| Close encounters                | 16 pairs  |
+| Close encounters                | 21 pairs  |
 
-The polarisation of 0.024 indicates little overall agreement in the fish's headings and the rotational order of 0.007 indicates weak net tangential alignment about the population centre yet the viewport shows several apparent local mills. A separate group calculation at step 1010, using a 5 BL group distance, found four groups with rotational order ranging from 0.770 to 0.875 about their own centres. This is consistent with local milling at that instant.
+The polarisation of 0.064 indicates little overall agreement in the fish’s headings, and the rotational order of 0.014 indicates weak net rotation about the population centre. The viewport nevertheless shows several apparent local mills. A separate group calculation at step 1010, using a 5 BL group distance, found four groups with rotational order ranging from 0.770 to 0.875 about their own centres. This is consistent with local milling at that instant.
 
-The mean nearest-neighbour distance of 1.34 BL describes local spacing and the radius of gyration of 29.31 BL describes how far the fish are spread around the population centre, with both calculations taking into account the arena's wraparound boundaries. The combination of close neighbours and a widely spread population is consistent with the local aggregations visible in the screenshot.
+The mean nearest-neighbour distance of 1.47 BL describes local spacing, while the radius of gyration of 29.29 BL describes how widely the fish are spread around the population centre. Both measurements account for the arena’s wraparound boundaries. The combination of close neighbours and a widely spread population is consistent with the local aggregations visible in the screenshot.
