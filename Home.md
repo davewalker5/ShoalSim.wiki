@@ -23,14 +23,29 @@ _ShoalSim_ implements a two-dimensional adaptation of the three-zone model of co
 | Orientation | Adjusting direction to match neighbouring individuals    |
 | Attraction  | Moving towards neighbouring individuals                  |
 
+Repulsion takes precedence whenever a neighbouring fish is within the repulsion zone. Otherwise, orientation and attraction contribute equally to the preferred direction of movement when both are present.
+
+The model extends these schooling mechanisms to incorporate predator avoidance, drawing on research by Vabø & Nøttestad (1997), Zheng et al. (2005), Herbert-Read et al. (2015) and Pertzelan et al. (2023).
+
+| Mechanism                             | Description                                                                            |
+| ------------------------------------- | -------------------------------------------------------------------------------------- |
+| Local predator detection              | Detecting a predator within an individual's detection radius                           |
+| Directional predator avoidance        | Developing a steering preference away from a detected predator                         |
+| Distance-dependent avoidance strength | Increasing the strength of the avoidance response as a predator approaches             |
+| Escape speed                          | Temporarily increasing swimming speed in response to a threat                          |
+| Social transmission                   | Responding to escape behaviour exhibited by neighbouring individuals                   |
+| Reaction latency                      | Introducing a delay before responding to socially transmitted escape cues              |
+| Recovery                              | Gradually returning to normal swimming speed when escape stimuli are no longer present |
+
+These mechanisms operate at the individual level, allowing collective antipredator behaviour to emerge through local interactions rather than through explicitly prescribed school-level manoeuvres.
+
+Whilst the behavioural principles are informed by published scientific research, their mathematical representation and integration into the existing schooling model incorporate modelling choices specific to _ShoalSim_. The application does not attempt to reproduce any single published predator-avoidance model in its entirety.
+
 The application is intended as a tool for exploring the emergence of collective behaviour and conducting reproducible computational experiments, rather than as a validated predictive model of the behaviour of any particular fish species.
 
-### Primary Reference
+### References
 
-Couzin, I. D., Krause, J., James, R., Ruxton, G. D. and Franks, N. R. (2002). Collective memory and spatial sorting in animal groups. *Journal of Theoretical Biology*, 218(1), 1–11.
-
-[https://doi.org/10.1006/jtbi.2002.3065](https://doi.org/10.1006/jtbi.2002.3065)
-[https://case.edu/affil/sigmaxi/documents/collectiveMemoryAndSpatialSortingInAnimalGroups_CouzinKrauseJamesRuxtonFranks.pdf](https://case.edu/affil/sigmaxi/documents/collectiveMemoryAndSpatialSortingInAnimalGroups_CouzinKrauseJamesRuxtonFranks.pdf)
+Scientific referencs are provided in the [[References|References]] page.
 
 ## Documentation
 
