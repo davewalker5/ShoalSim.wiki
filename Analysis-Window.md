@@ -89,14 +89,6 @@ Use the _Zoom_ slider to magnify the viewport up to 4×, then drag the view to p
 
 Clicking _Export View_ saves the current view as a PNG format file.
 
-### Spatial Group Identification
-
-Group membership is determined using the _group distance_ parameter configured in the analysis settings dialog. Group membership is likely to change over the course of the simulation.
-
-If an individual is connected to a second individual, which is itself connected to a third, all three individuals belong to the same group, even if the first and third individuals are separated by more than the configured group distance. Spatial grouping therefore describes the arrangement of individuals and doesn't imply that all the members of a group are engaged in coordinated behaviour.
-
-Group membership respects the boundary conditions of the recording such that in a simulation with periodic boundaries the shortest wrapped distance can link fish across opposite edges. A group contains at least two fish.
-
 ### The Density Tab
 
 <p align="center">
