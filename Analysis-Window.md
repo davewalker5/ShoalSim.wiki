@@ -162,7 +162,13 @@ The _Group Behaviour_ tab compares the behaviour of individual groups with that 
 
 Groups appearing towards the lower right of the chart exhibit strong directional agreement but little rotational order while groups towards the upper left show a pattern consistent with milling.
 
-Clicking on _Export Chart_ saves the current plot as a PNG file.
+Below the chart, the tab shows a table of the groups present at the selected point in the recording. It lists each group by its persistent identifier and summarises its behaviour, geometry, movement and relationships with other groups. See the [[Group Dynamics|Group-Dynamics]] page for details of the measurements and how they are calculated.
+
+Clicking on _Export Chart_ saves the current plot as a PNG file and the tabulated data as a CSV file.
+
+### Event Timeline Tab
+
+The Event Timeline tab lists detected events in chronological order, including changes in group structure or membership and the onset or loss of rotational order. See [[Group Dynamics|Group-Dynamics]] for how the application detects these events and whether they persist.
 
 ### Summary Tab
 
