@@ -131,7 +131,7 @@ As shown, each run folder contains its own simulation preset (`simulation.json`)
 
 ### Running the Simulation and Analysing Results
 
-With both presets in place, make the numbered run folder your current working directory. Run the following command from a Python environment with _ShoalSim_ installed. It uses the same simulation and workbook options as `scripts/run-experiment.sh`.
+With both presets in place, make the numbered run folder your current working directory. Run the following command from a Python environment with _ShoalSim_ installed:
 
 ```bash
 python -m shoalsim.cli -s -a \
@@ -186,7 +186,7 @@ Notionally, the analysis consists of two discrete steps:
 These steps can be run independently but, for convenience, they can also be run in a single command. First activate the virtual environment, prepared above, then run the following:
 
 ```bash
-shoalsim-cli -E -v -an -f /path/to/the/experiment/folder
+shoalsim-cli -e -va -an -ef /path/to/the/experiment/folder
 ```
 
 Where the "experiment folder" is the folder containing the individual numbered run folders. See the [[Command Line Reference|Command-Line-Reference]] for parameter details.
