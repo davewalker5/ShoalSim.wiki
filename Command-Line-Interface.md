@@ -62,7 +62,7 @@ Both of these commands should be run from a Python environment with _ShoalSim_ i
 To perform both stages in a single command, run the following command from a Python environment with _ShoalSim_ installed:
 
 ```sh
-shoalsim-cli -a -a -sp simulation.json -du 300 -rr run.json -ap analysis.json -as results.xlsx
+shoalsim-cli -s -a -sp simulation.json -du 300 -rr run.json -ap analysis.json -as results.xlsx
 ```
 
 This specifies both simulation and analysis modes along with the arguments required by each stage:
