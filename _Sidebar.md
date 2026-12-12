@@ -59,11 +59,16 @@
   - [Recording a Simulation](Run-Recording#recording-a-simulation)
 - [[Command Line Interface|Command-Line-Interface]]
   - [Getting Started](Command-Line-Interface#getting-started)
-  - [Command-line arguments](Command-Line-Interface#command-line-arguments)
+  - [Command Line Arguments](Command-Line-Interface#command-line-arguments)
   - [Running a Simulation](Command-Line-Interface#running-a-simulation)
   - [Analysing a Run Recording](Command-Line-Interface#analysing-a-run-recording)
   - [Running simulation and analysis together](Command-Line-Interface#running-simulation-and-analysis-together)
   - [Exit Codes and Error Handling](Command-Line-Interface#exit-codes-and-error-handling)
+- [[Experiment Analysis|Experiment-Analysis]]
+  - [Overview](Experiment-Analysis#overview)
+  - [Running an Experiment and Performing Individual Run Analysis](Experiment-Analysis#running-an-experiment-and-performing-individual-run-analysis)
+  - [Running Experiment Analysis](Experiment-Analysis#running-experiment-analysis)
+- [[Command Line Reference|Command-Line-Reference]]
 - [[References|References]]
   - [Core Behavioural Rules](References#core-behavioural-rules)
   - [Predator Avoidance](References#predator-avoidance)
