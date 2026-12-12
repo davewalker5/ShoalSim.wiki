@@ -31,7 +31,7 @@ This specifies the run recording, the analysis preset and the destination for th
 Optionally, the density charts may be exported alongside the analysis workbook as follows:
 
 ```bash
-shoalsim-cli -a -rr run.json -ap analysis.json -as results.xlsx -de density.png
+shoalsim-cli -a -rr run.json -ap analysis.json -as results.xlsx -dc density.png
 ```
 
 This produces two output files:
