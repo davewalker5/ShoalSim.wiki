@@ -88,6 +88,17 @@
 - [Running an Experiment and Performing Individual Run Analysis](Experiment-Analysis#running-an-experiment-and-performing-individual-run-analysis)
 - [Running Experiment Analysis](Experiment-Analysis#running-experiment-analysis)
 
+## [[Interpretation Guide|Interpretation-Guide]]
+
+- [Validity of the Results](Interpretation-Guide#validity-of-the-results)
+- [Spatial Aggregation](Interpretation-Guide#spatial-aggregation)
+- [Emergence and Establishment](Interpretation-Guide#emergence-and-establishment)
+- [Behavioural Stability](Interpretation-Guide#behavioural-stability)
+- [Group Dynamics](Interpretation-Guide#group-dynamics)
+- [Overall Behavioural Characteristics](Interpretation-Guide#overall-behavioural-characteristics)
+- [Recorded Trajectories](Interpretation-Guide#recorded-trajectories)
+- [Summary](Interpretation-Guide#summary)
+
 ## [[Command Line Reference|Command-Line-Reference]]
 
 ## [[References|References]]
