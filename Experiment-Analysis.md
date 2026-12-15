@@ -174,6 +174,12 @@ The analysis requires a virtual environment with _ShoalSim_ and the analysis dep
 python -m pip install '.[analysis]'
 ```
 
+To enable generation of PDF reports, run the following additional install:
+
+```bash
+python -m pip install '.[pdf]'
+```
+
 Use that same environment to run the analysis commands below. `python -m shoalsim.cli` is equivalent to `shoalsim-cli`.
 
 ### Running the Analysis
@@ -209,3 +215,5 @@ experiment/
     ├── analysis-results.json
     └── report.html
 ```
+
+Optionally, the `--pdf` option may be added to the command to generate a PDF format report alongside the default HTML and accompanying JSON file.
