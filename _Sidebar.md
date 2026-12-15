@@ -98,6 +98,7 @@
 - [Overall Behavioural Characteristics](Interpretation-Guide#overall-behavioural-characteristics)
 - [Recorded Trajectories](Interpretation-Guide#recorded-trajectories)
 - [Summary](Interpretation-Guide#summary)
+- [Automated interpretation](Interpretation-Guide#automated-interpretation)
 
 ## [[Command Line Reference|Command-Line-Reference]]
 
