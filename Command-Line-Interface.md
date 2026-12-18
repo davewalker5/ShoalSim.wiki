@@ -12,7 +12,7 @@ To run a simulation, enter the following command from a Python environment with 
 shoalsim-cli -s -sp simulation.json -du 300 -rr run.json
 ```
 
-This specifies a simulation preset, the required duration and a destination for the run recording. The simulation preset defines the model configuration, including its recording interval. The duration must be sufficient to capture at least one model step for output to the run recording.
+This specifies a simulation preset, the required duration and a destination for the run recording. The simulation preset defines the model configuration, including its recording interval. The duration must cover at least one simulation step. The recording starts with the initial state and adds samples at the configured interval.
 
 See the [[Command Line Reference|Command-Line-Reference]] for parameter details.
 
