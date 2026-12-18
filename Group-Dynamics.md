@@ -1,4 +1,4 @@
-Group Dynamics encompasses the analysis of how groups of fish form, move, interact, change their membership and develop collective behaviour over the course of a simulation.
+Group Dynamics is the analysis of how groups of fish form, move, interact, change their membership and develop collective behaviour over the course of a simulation.
 
 Population-level measurements provide a useful overall picture of collective behaviour, but can conceal significant differences between individual groups. For example, two simulations with similar overall rotational order may contain a single large rotating group or several smaller groups exhibiting quite different patterns of movement and organisation.
 
@@ -67,9 +67,13 @@ Heading is unavailable when centre speed cannot be calculated or is below 0.01 B
 
 ## Relationships Between Groups
 
-The application describes each relationship from the point of view of a reference group, measuring how close another group is, where it lies, and whether the two groups’ movements are bringing them closer together:
+The application describes each relationship from the point of view of a reference group, measuring how close another group is, where it lies, and whether the two groups’ movements are bringing them closer together. These measurements help answer different questions. For example, two groups can have fish close to one another even when their centres are far apart.
 
-. These measurements help answer different questions. For example, two groups can have fish close to one another even when their centres are far apart.
+<p align="center">
+  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/group-dynamics-and-spatial-relationships.svg" alt="Spatial and behavioural relationships between two groups, illustrating centre separation, minimum inter-group distance, collective headings, relative bearing and heading offset. The collective movement of the groups in this example results in a positive closing speed" width="100%">
+  <br>
+  <em>Spatial and behavioural relationships between two groups, illustrating centre separation, minimum inter-group distance, collective headings, relative bearing and heading offset. The collective movement of the groups in this example results in a positive closing speed</em>
+</p>
 
 | Measurement                  | Description                                                                                                                                                                                                                     | Unit    |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -118,9 +122,15 @@ Currently, the behavioural event detector determines when rotational order, a po
 
 Structural events are identified by comparing persistent group IDs and individual fish membership at consecutive recorded observations.
 
-### Membership links
+### Membership Links
 
 _Membership links_ show which groups at consecutive recorded steps share one or more of the same fish, and how many they share. The analysis compares the groups at the two steps and if a group at the earlier step and a group at the later step have at least one fish in common, it records a membership link from the earlier group to the later one. Each link records the two group identifiers and how many of the same individual fish the groups share.
+
+<p align="center">
+  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/group-identity-and-membership-links.svg" alt="Tracking group identity across successive recorded samples. Individual fish retain their original colours, illustrating how membership links and the continuity of individual membership allow group identities to be maintained and mergers and splits to be identified" width="100%">
+  <br>
+  <em>Tracking group identity across successive recorded samples. Individual fish retain their original colours, illustrating how membership links and the continuity of individual membership allow group identities to be maintained and mergers and splits to be identified</em>
+</p>
 
 The identifiers on either end of a link can be the same. For example, if fish 10 and 20 belonged to `G1` at both steps, there is one link from the earlier `G1` to the later `G1`, with two shared fish. If three other fish from the earlier `G1` are now in `G2`, there is a separate link from `G1` to `G2`, with three shared fish.
 
@@ -145,9 +155,9 @@ At the next recorded step, the analysis checks whether the merger persisted. For
 
 Membership links _out of_ each group at the previous recorded step are used to identify possible splits when that group has links to at least two different groups at the current recorded step that meet the criteria below:
 
-- Each link must represent at least two shared fish**. 
+- Each link must represent at least two shared fish
 - The resulting group must also meet one of these conditions for that link to count:
-  - It kept the original group’s identifier and the shared fish are members that stayed in the group.
+  - It kept the original group’s identifier and the shared fish are members that stayed in the group
   - It has a newly assigned identifier, and at least half of its current members came from the original group
 
 For example, suppose four fish from `G1` stay in `G1`, while two others join a newly identified group, `G3`, which has four members in total. The link from `G1` to itself counts because four fish kept the original identifier. The link from `G1` to `G3` also counts because two of `G3`’s four members came from `G1`. ShoalSim therefore records a possible split of `G1`.
