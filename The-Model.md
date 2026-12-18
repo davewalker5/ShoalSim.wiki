@@ -38,7 +38,7 @@ These decisions define the behaviour of the _ShoalSim_ implementation and should
 
 ## Model Assumptions
 
-The current simulation uses a homogeneous population of fish moving within a rectangular two-dimensional environment. The model assumptions are:
+The current simulation uses a homogeneous population of fish moving within a rectangular two-dimensional environment. The baseline schooling model makes the following assumptions:
 
 - All fish share the same behavioural parameters
 - All fish move at the same configured speed
@@ -49,7 +49,7 @@ The current simulation uses a homogeneous population of fish moving within a rec
 - Behavioural interactions are evaluated at discrete intervals of simulated time
 - There is no designated leader or central mechanism controlling collective movement
 
-The model represents fish as _behavioural agents_ rather than detailed physical or physiological representations of animals and does not explicitly model hydrodynamics, acceleration, energy expenditure, sensory processing, anatomy or species-specific behaviour.
+The model represents fish as _behavioural agents_ rather than detailed physical or physiological representations of animals and does not explicitly model hydrodynamics, energy expenditure, sensory processing, anatomy or species-specific behaviour. The optional [[Predator Avoidance|Predator-Avoidance]] rules allow individual swimming speeds to change during escape and recovery.
 
 ## Coordinate System and Units
 
@@ -216,7 +216,7 @@ Maximum angular displacement = maximum turning rate × dt
 
 For example, a maximum turning rate of 90°/s and a timestep of 0.05 seconds allows a fish to turn through a maximum of 4.5° during each simulation step.
 
-Once its new heading has been calculated, the fish moves in that direction at the configured movement speed, expressed in body lengths per second (BL/s) and the distance travelled during each simulation step is calculated as:
+Once its new heading has been calculated, the fish moves at the swimming speed chosen for that step, expressed in body lengths per second (BL/s). The distance travelled during each simulation step is calculated as:
 
 ```
 Distance = speed × dt
@@ -242,7 +242,7 @@ Similarly, a shoal may appear to be divided into separate groups at opposite edg
 
 ## Simulation Update Sequence
 
-Conceptually, each simulation step follows the sequence described below:
+Without predator avoidance, each simulation step follows the sequence described below:
 
 1. Determine relative separations between individuals, accounting for the configured boundary model
 2. Identify neighbouring individuals within each behavioural zone
@@ -283,13 +283,13 @@ _ShoalSim_ is an exploratory computational model, rather than a validated predic
 
 - Movement is restricted to two dimensions
 - Individuals share identical behavioural parameters
-- Movement speed is constant
+- Movement speed is constant in the baseline schooling model
 - Behavioural rules are simplified abstractions of biological processes
 - Perception is represented through distance and angular restrictions
 - Hydrodynamic interactions are not modelled
 - Repulsion does not guarantee physical collision avoidance
 - Enclosed boundary interactions are geometric rather than behavioural
-- Environmental influences such as currents, predators and food availability are not represented
+- Environmental influences such as currents and food availability are not represented
 - Model parameters have not been calibrated or validated against observations of particular species
 
 These  do not prevent the model from being useful for investigating the emergence of collective organisation but they do establish the scope within which its results should be interpreted.
