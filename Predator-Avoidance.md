@@ -53,7 +53,7 @@ In the absence of a predator, _ShoalSim_ gives repulsion priority whenever a nei
 $$
 \mathbf{F}_{\text{school}} =
 \begin{cases}
-\mathbf{S} & \text{if repulsion is required}\\
+\mathbf{R} & \text{if repulsion is required}\\
 \hat{\mathbf{A}}+\hat{\mathbf{C}} & \text{otherwise}
 \end{cases}
 $$
