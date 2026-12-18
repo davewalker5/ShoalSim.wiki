@@ -8,7 +8,7 @@
 
 _ShoalSim_ provides live quantitative measurements of collective behaviour through a series of behavioural metric cards positioned immediately beneath the simulation viewport. These measurements provide an immediate overview of the developing behaviour, relating it to quantitative measures of directional agreement, rotational movement, spatial organisation and individual spacing calculated for the whole population.
 
-Live behavioural monitoring displays values for the metrics alongside the chart of the population as the simulation progresses, providing insight into the emergence, persistence and breakdown of collective organisation.
+Live behavioural monitoring displays the most recent measurements beneath the simulation viewport as the simulation progresses, providing insight into the emergence, persistence and breakdown of collective organisation.
 
 For more information on the available metrics, see the section on [[Behavoural Metrics|Behavioural-Metrics]].
 
