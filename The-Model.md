@@ -129,7 +129,7 @@ The mechanism encourages separation but does not impose a rigid minimum separati
 
 ### Zone of Orientation
 
-<img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/orientation-steering.svg" alt="Neighbour headings in the orientation zone are summed to produce an orientation resultant. That direction becomes the desired heading, and the fish then turns towards" width="100%">
+<img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/orientation-steering.svg" alt="Neighbour headings in the orientation zone are summed to produce an orientation resultant. That direction becomes the desired heading" width="100%">
 
 Orientation encourages directional alignment and contributes to the emergence of coordinated schooling behaviour.
 
@@ -151,7 +151,15 @@ In the absence of repulsion and orientation responses, this direction becomes th
 
 ### Combining Behavioural Responses
 
-As stated above, epulsion takes precedence over both orientation and attraction, but in the absence of neighbours within the repulsion zone a fish may respond to neighbours in the other zones. The orientation and attraction resultants are calculated independently and normalised to unit length before being added together, giving the two behavioural mechanisms equal weight, irrespective of the number of neighbours contributing to each resultant.
+As stated above, repulsion takes precedence over both orientation and attraction, but in the absence of neighbours within the repulsion zone a fish may respond to neighbours in the other zones. The orientation and attraction resultants are calculated independently and normalised to unit length before being added together, giving the two behavioural mechanisms equal weight, irrespective of the number of neighbours contributing to each resultant:
+
+$$
+\mathbf{F}_{\text{school}} =
+\begin{cases}
+\mathbf{R} & \text{if repulsion is required}\\
+\hat{\mathbf{A}}+\hat{\mathbf{C}} & \text{otherwise}
+\end{cases}
+$$
 
 The direction of the combined resultant becomes the desired heading of the fish or, if the resultant is sufficiently close to zero, the fish retains its current heading.
 
