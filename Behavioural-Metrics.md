@@ -20,7 +20,7 @@ The behavioural metrics are:
 
 Distances are expressed in body lengths (BL), with speeds expressed in body lengths per second (BL/s).
 
-Distance-based metrics respect the simulation boundaries. When using enclosed boundaries, pair distances are ordinary straight-line distances and the centre is the arithmetic mean of fish positions while. If period boundaries are selected, pair distances use the shortest separation across the wraparound edges.
+Distance-based metrics respect the simulation boundaries. When using enclosed boundaries, pair distances are ordinary straight-line distances and the centre is the arithmetic mean of fish positions while. If periodic boundaries are selected, pair distances use the shortest separation across the wraparound edges.
 
 If there is no unique periodic centre, rotational order and radius of gyration are unavailable.
 
@@ -34,13 +34,25 @@ Tunstrøm et al. tracked golden shiners in a tank and used polarisation and rota
 
 _ShoalSim_ uses simulated headings to measure polarisation and follows Tunstrøm et al.'s unit-vector formulation for rotational order. The Analysis window reports scores at individual recorded samples while the Summary tab averages the available whole-population scores across the recording and the Groups tab applies the measures to each spatially connected group at the selected sample. <sup>[2]</sup>
 
-Lopez et al. reviewed how observations of fish movement inform schooling models, including models that use fixed or variable swimming speeds. Xue et al. tracked rummy-nose tetras under different light levels and compared experimental measurements with model simulations. Their measurements included swimming speed and nearest-neighbour distance. _ShoalSim_ uses mean nearest-neighbour distance to describe local spacing at each sample. Its mean speed reflects the configured, constant swimming speed shared by all fish. <sup>[3]</sup> <sup>[4]</sup>
+Lopez et al. reviewed how observations of fish movement inform schooling models, including models that use fixed or variable swimming speeds. Xue et al. tracked rummy-nose tetras under different light levels and compared experimental measurements with model simulations. Their measurements included swimming speed and nearest-neighbour distance. _ShoalSim_ uses mean nearest-neighbour distance to describe local spacing at each sample. Mean speed equals the configured swimming speed in constant-speed runs and reflects changes in individual swimming speeds during predator escape and subsequent recovery. <sup>[3],[4]</sup>
 
 The application uses radius of gyration to describe how far the fish are spread around their centre. The standard definition weights each squared distance by mass, giving heavier objects more influence. _ShoalSim_ gives every fish equal weight, then takes the square root of the average squared distance. <sup>[5]</sup>
 
 _Close encounters_ is a _ShoalSim_ metric. At each sample it counts distinct pairs of fish whose separation is below a configurable threshold. A pair that stays close across several samples can contribute to the count at each one.
 
 It should also be noted that group membership arises from the choice of analytical parameters so the resulting measurements characterise emergent collective organisation under a specified analytical parameter set, rather than establishing an objectively unique partitioning of the population or a biologically validated definition of a shoal.
+
+## Simulation Timesteps and Recorded Samples
+
+A distinction should be made between a simulation timestep, during which the model updates the state of the simulated population, and a recorded sample, which represents an observation of that population at a particular point in simulated time:
+
+<p align="center">
+  <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/simulation-timesteps-and-recorded-samples.svg" alt="Two aligned timelines showing simulation updates every 0.05 seconds and recorded samples every 0.25 seconds, illustrating how a transient event can occur between recorded observations" width="100%">
+  <br>
+  <em>The distinction between simulation timesteps and recorded samples. In this illustrative example, the model updates every 0.05 seconds but observations are recorded every 0.25 seconds. Short-lived behavioural or structural events occurring between recorded samples may not be directly captured in the recording</em>
+</p>
+
+The analytical measurements described in this chapter are calculated from recorded samples. Comparing successive samples allows changes in collective organisation to be investigated. It should be noted that the resolution of the recording has an impact on the ability of the analysis to detect short-lived behavioural and structural changes.
 
 ## Polarisation
 
@@ -93,7 +105,7 @@ The signed contributions are averaged over all fish in the measured population o
 | Close to 1.0     | Strong tangential alignment in a common rotational direction                   |
 | 1.0              | Every fish has a perfectly tangential heading in the same rotational direction |
 
-A low rotational order value does not necessarily indicate an absence of rotational movement. If approximately half the population is rotating clockwise and the other half anticlockwise, their signed contributions may cancel one another.
+A low value for rotational order does not necessarily indicate an absence of rotational movement. If approximately half the population is rotating clockwise and the other half anticlockwise, their signed contributions may cancel one another.
 
 High rotational order combined with low polarisation is _consistent_ with milling <sup>[2]</sup> but successive samples should be examined to establish whether the fish actually circulate and, if so, whether the pattern persists.
 
@@ -139,9 +151,7 @@ As with rotational order, radius of gyration requires a population centre and wi
 
 ## Mean Speed
 
-Mean speed measures the mean fish speed across the population, expressed in body lengths per second (BL/s).
-
-In the current model, all individuals move at a common configured speed so the metric reflects the value specified in the simulation settings rather than an emergent property of collective behaviour.
+Mean speed is the average swimming speed of all fish at a given point in the simulation, expressed in body lengths per second (BL/s). It equals the configured swimming speed in constant-speed runs and reflects changes in individual swimming speeds during predator escape and subsequent recovery.
 
 ## Interpreting the Metrics
 
