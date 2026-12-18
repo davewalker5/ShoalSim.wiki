@@ -6,7 +6,7 @@ These differences can be investigated by tracking individual groups throughout a
 
 ## Group Behaviour
 
-The _Group Behaviour_ tab in the analysis window displays measurements for individual groups at the currently selected point in the recording, complementing the existing behavioural measurements such as polarisation, rotational order, rotational direction and nearest-neighbour distance.
+The _Group Behaviour_ tab in the analysis window displays measurements for individual groups at the currently selected point in the recording, complementing the existing behavioural measurements such as polarisation, rotational order and nearest-neighbour distance.
 
 ### Group Geometry
 
@@ -43,13 +43,15 @@ Changes in the position of a group's geometric centre can result from both colle
 
 To isolate collective movement from the effects of membership changes, the application calculates the displacement of each group member relative to its own position at the previous recorded observation, with fish joining or leaving the group excluded from the calculation. These displacements are averaged along each axis to estimate the collective displacement of the group within the arena. Dividing the result by the elapsed simulation time then gives the group's velocity.
 
+The calculation requires at least two fish to retain the same group identifier across the two recorded observations. With fewer than two retained members, the group's motion measurements are unavailable.
+
 In a periodic arena, movement is calculated using the shortest displacement across the connected boundaries. This assumes that fish travel less than half the length of each arena axis between observations. Where two opposite displacements are equally short, the affected motion measurement is unavailable.
 
 ### Group and Relative Speed
 
 _Relative speed_ expresses the speed at which a group moves across the arena as a percentage of the average swimming speed of its members.
 
-_Group speed_ or _Centre speed_ is calculated by measuring how far and in which direction each fish has moved between consecutive recorded steps, including only fish that belong to the group at both steps and thereby eliminating apparent movement caused by changes in group membership. The individual displacements along each axis are averaged to determine how far and in which direction the group as a whole has moved. Dividing this displacement by the elapsed simulation time gives the group speed in body lengths per second (BL/s).
+_Group speed_ or _Centre speed_ is calculated by measuring how far and in which direction each fish has moved between consecutive recorded steps, including only fish that belong to the group at both steps and thereby eliminating apparent movement caused by changes in group membership. Dividing the average displacement along each axis by the elapsed simulation time gives the components of the group's centre velocity. Centre speed is the magnitude of that velocity, expressed in body lengths per second (BL/s).
 
 This group speed is then expressed as a percentage of the average swimming speed of all current members of the group. For example, if the fish within a group swim at an average speed of 4 BL/s and the group as a whole moves at 1 BL/s, its relative speed is 25%.
 
@@ -118,7 +120,7 @@ Currently, the behavioural event detector determines when rotational order, a po
 | Group split          | One group divides into two or more groups, meeting the split criteria  |
 | Individual arrival   | A previously ungrouped fish joins a group                              |
 | Individual departure | A fish leaves a group and becomes ungrouped                            |
-| Individual transfer  | A fish moves directly from one group to another                        |
+| Individual transfer  | A fish has a different group identifier at the next recorded sample   |
 
 Structural events are identified by comparing persistent group IDs and individual fish membership at consecutive recorded observations.
 
@@ -136,7 +138,7 @@ The identifiers on either end of a link can be the same. For example, if fish 10
 
 The group at the earlier step can have links to several groups at the later step, and a group at the later step can have links from several earlier groups.
 
-A link is _outgoing_ when viewed from the earlier group and _incoming_ when viewed from the later group. Together, the links show which fish stayed together and how membership changed between the two observations.
+A link is _outgoing_ when viewed from the earlier group and _incoming_ when viewed from the later group. Together, the links show how many fish the groups share across the two observations.
 
 ### Identifying Mergers
 
@@ -210,6 +212,6 @@ The analysis identifies when rotational order becomes established, when it is lo
 
 It should be noted that while rotational order _may_ characterise milling behaviour a high rotational order measurement alone does not establish that the group has formed a mill. Visual review of the recording is required to confirm this.
 
-Each persistent group is assessed independently. Using the default settings, rotational order must reach or exceed 0.70 and remain at or above that value for at least 2.0 simulated seconds before establishment of rotational order is confirmed. Once established, the ordered state is retained until rotational order falls below 0.50 and remains below that threshold for at least 2.0 simulated seconds.
+Each persistent group is assessed independently. Using the default settings, rotational order must reach or exceed 0.70 at consecutive recorded observations spanning at least 2.0 simulated seconds before establishment is confirmed. A confirmed loss requires consecutive observations below 0.50 spanning at least 2.0 simulated seconds. A group’s established interval can also end at dissolution, an observed split or merger involving the group, or the end of the recording.
 
 Separate establishment and loss thresholds are used to address the limitations of a single threshold, that could produce repeated establishment and loss events if rotational order were to fluctuate slightly round the threshold value.
