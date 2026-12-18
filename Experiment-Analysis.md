@@ -1,10 +1,8 @@
 ## Overview
 
-The purpose of experiment analysis is to investigate the emergence, organisation, stability and evolution of collective behaviour within a simulated population of fish, and to establish the extent to which that behaviour is consistent across repeated simulation runs.
+Whilst the analysis of an individual simulation run provides insight into the behaviour exhibited during that particular run, the purpose of experiment-level analysis is to investigate the emergence, organisation, stability and evolution of collective behaviour within a simulated population of fish, and to establish the extent to which that behaviour is consistent across repeated simulation runs.
 
-Whilst the analysis of an individual simulation run provides insight into the behaviour exhibited during that particular run, experimental analysis brings together the results of multiple runs to examine recurring patterns, variability and the sensitivity of observed outcomes to simulation and analysis parameters.
-
-The analysis is designed to address a number of complementary questions:
+The analysis is designed to answer a number of complementary questions:
 
 - Does collective behaviour emerge from the interactions between individual fish?
 - To what extent does the population aggregate into spatially coherent groups?
