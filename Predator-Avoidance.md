@@ -61,10 +61,10 @@ $$
 Predator avoidance adds a weighted unit vector to the schooling preference:
 
 $$
-F = \mathbf{F}_{\text{school}} + w_{\text{d}} × P
+F = \mathbf{F}_{\text{school}} + w_{\text{d}} × \hat{\mathbf{P}}
 $$
 
-Here _P_ is the unit vector for the escape direction and $w_d$ is the distance-dependent weight:
+Here $\hat{\mathbf{P}}$ is the unit vector for the escape direction and $w_d$ is the distance-dependent weight:
 
 $$
 w(d) = k \times \left[\max\left(0, 1-\frac{d}{R}\right)\right]^n
@@ -157,7 +157,7 @@ Once a predator detects fish in any direction at or within its search radius, it
 | Chase nearest group | Pursues the closest detected fish                                                                             |
 | Chase largest group | Pursue the nearest member of the group with the most detected fish, with a lone fish counting as a group of 1 |
 
-Ties are resolved by selecting the closer candidate and then the lowest fish index and the shortest distance across periodic boundaries is used to establish the ditance.
+Ties are resolved by selecting the closer candidate and then the lowest fish index and the shortest distance across periodic boundaries is used to establish the distance.
 
 The predator looks for a target on the first simulation step and thereafter waits at least the refresh interval before checking again. Between checks, it follows its current target or, if it has no target, swims straight until the next check.
 
