@@ -140,7 +140,7 @@ When a fish has neither direct detection nor a social cue ready to copy under P6
 
 Note that a fish that is still slowing down can provide a social cue if its observed speed and turn rate both qualify.
 
-If recovery latency is 0, the fish return to normal speed immediately.
+If _Escape recovery time_ is 0, a fish returns to normal speed as soon as it has neither direct detection nor a social cue ready to copy.
 
 <p align="center">
     <img src="https://github.com/davewalker5/ShoalSim/blob/main/diagrams/escape-recovery.svg" alt="Illustrative speed profile showing acceleration, escape and recovery" width="100%">
@@ -159,7 +159,7 @@ Once a predator detects fish in any direction at or within its search radius, it
 
 Ties are resolved by selecting the closer candidate and then the lowest fish index and the shortest distance across periodic boundaries is used to establish the distance.
 
-The predator looks for a target on the first simulation step and thereafter waits at least the refresh interval before checking again. Between checks, it follows its current target or, if it has no target, swims straight until the next check.
+The predator selects a target on the first simulation step and then at the configured refresh interval rounded up to whole simulation steps. Between refreshes, it follows its selected target while that fish remains within the search radius. If it has no target or its target goes out of range, it swims without steering towards a fish until the next refresh.
 
 It should be noted that no capture rule has been implemented.
 
