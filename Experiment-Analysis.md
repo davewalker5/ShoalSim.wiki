@@ -166,7 +166,7 @@ If you choose a different workbook name, use that same name in every run folder 
 
 ### Environment Preparation
 
-The analysis requires a virtual environment with _ShoalSim_ and the analysis dependencies installed in it. To install the latter, run the following from the root of a working copy of the project:
+Experiment analysis requires _ShoalSim_ with the analysis dependencies. To install these in your Python environment, run the following from the root of a working copy of the project:
 
 ```bash
 python -m pip install '.[analysis]'
@@ -187,7 +187,7 @@ Notionally, the analysis consists of two discrete steps:
 1. Validate the per-run analysis spreadsheets
 2. Generate the HTML report and accompanying JSON file
 
-These steps can be run independently but, for convenience, they can also be run in a single command. First activate the virtual environment, prepared above, then run the following:
+Use `-va` to validate the inputs without generating a report. The `-an` option validates the inputs and generates the report. To request both the validation diagnostics and the report, run the following in the Python environment prepared above:
 
 ```bash
 shoalsim-cli -e -va -an -ef /path/to/the/experiment/folder
