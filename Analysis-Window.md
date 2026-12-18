@@ -29,7 +29,7 @@ The analysis window is opened using the _Analysis_ option on the main window too
 
 ### Analysis Settings
 
-The _Settings_ button opens the _Analysis Settings_ dialog:
+The _Analysis Settings_ button opens the settings dialog:
 
 | Section              | Settings                                                                                                                                                 |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,7 +46,7 @@ Click _Reset_ to restore the defaults, _OK_ to apply the current values or _Canc
 
 ### Charts Tab
 
-The _Charts_ tab provides a graphical representation of whole-population behavioural measurements over the duration of the recorded simulation. The measurement selector allows the user to choose the measurements to display. Clicking on the chart selects a sample, scrolling zooms the chart, dragging pans the chart and hovering allows individual samples to be inspected. The _Reset View_ button restores the chart view while _Export Chart_ exports the chart to a PNG format file.
+The _Charts_ tab plots whole-population behaviour, population spatial structure and aggregate group measurements over the duration of the recorded simulation. The measurement selector allows the user to choose the measurements to display. Clicking on the chart selects a sample, scrolling zooms the chart, dragging pans the chart and hovering allows individual samples to be inspected. The _Reset View_ button restores the chart view while _Export Chart_ exports the chart to a PNG format file.
 
 ### Samples Tab
 
@@ -120,7 +120,7 @@ Clicking on _Export charts_ saves both maps side by side to a PNG format file.
 
 The _Groups_ tab shows the behavioural metrics for each identified group at the selected sample. Centre-based metrics use the group’s own centre, and pairwise metrics consider only fish in that group. _Grouped %_ is the percentage of all fish that belong to groups of at least two. _Mean Group Size_ averages the sizes of those groups.
 
-The group identifiers and colours correspond to those used in the _Replay_ tab at the selected sample, allowing the measured characteristics of a group to be related to its visual representation. Group identifiers are assigned independently at each sample. The same identifier at two samples may refer to different groups.
+The group identifiers and colours correspond to those used in the _Replay_ tab at the selected sample, allowing the measured characteristics of a group to be related to its visual representation. Group identifiers are tracked across recorded samples using continuity of membership, as described in [[Group Identification and Identity|Group-Identification-and-Identity]].
 
 ### The Population Tab
 
@@ -162,9 +162,9 @@ The _Group Behaviour_ tab compares the behaviour of individual groups with that 
 
 Groups appearing towards the lower right of the chart exhibit strong directional agreement but little rotational order while groups towards the upper left show a pattern consistent with milling.
 
-Below the chart, the tab shows a table of the groups present at the selected point in the recording. It lists each group by its persistent identifier and summarises its behaviour, geometry, movement and relationships with other groups. See the [[Group Dynamics|Group-Dynamics]] page for details of the measurements and how they are calculated.
+Below the chart, the tab shows a table of the groups present at the selected point in the recording. It lists each group by its persistent identifier and summarises its size, geometry, movement and relationships with other groups. See the [[Group Dynamics|Group-Dynamics]] page for details of the measurements and how they are calculated.
 
-Clicking on _Export Chart_ saves the current plot as a PNG file and the tabulated data as a CSV file.
+Clicking on _Export Chart and CSV_ saves the current plot as a PNG file and the tabulated data as a CSV file.
 
 ### Event Timeline Tab
 
@@ -249,7 +249,7 @@ At 50 s, the whole-population rotational order of 0.020 indicates weak net tange
 
 To export the analysis data to an XLSX workbook:
 
-- Select the _Export_ option in the analysis window
+- Select the _Export Analysis_ option in the analysis window
 - A dialog is displayed allowing you to select which datasets should be exported
 - Choose at least one dataset to export and click _OK_
 - Select the file location and name
@@ -268,7 +268,7 @@ The following table summarises the tabs in the exported file:
 
 ### Notes
 
-- Group IDs apply only within a given sample, so G1 can refer to different groups at different samples
+- Persistent group IDs apply within a recording analysed at a given group distance
 - The sample index should be used to match rows across worksheets
 - A sample with no identified groups has no rows in Groups but will still have records in the _Spatial Structure_ and _Population_ worksheets, when those worksheets are included
 - Unavailable measurements appear as blank cells
