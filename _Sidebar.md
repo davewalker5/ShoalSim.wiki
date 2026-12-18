@@ -49,6 +49,7 @@
 ## [[Behavioural Metrics|Behavioural-Metrics]]
 
 - [Scientific Provenance](Behavioural-Metrics#scientific-provenance)
+- [Simulation Timesteps and Recorded Samples](Behavioural-Metrics#simulation-timesteps-and-recorded-samples)
 - [Polarisation](Behavioural-Metrics#polarisation)
 - [Rotational Order](Behavioural-Metrics#rotational-order)
 - [Mean Nearest-Neighbour Distance and Close Encounters](Behavioural-Metrics#mean-nearest-neighbour-distance-and-close-encounters)
