@@ -2,7 +2,7 @@
 
 Whilst the analysis of an individual simulation run provides insight into the behaviour exhibited during that particular run, the purpose of experiment-level analysis is to investigate the emergence, organisation, stability and evolution of collective behaviour within a simulated population of fish, and to establish the extent to which that behaviour is consistent across repeated simulation runs.
 
-The analysis is designed to answer a number of complementary questions:
+The analysis is designed to answer a number of questions:
 
 - Does collective behaviour emerge from the interactions between individual fish?
 - To what extent does the population aggregate into spatially coherent groups?
@@ -58,9 +58,9 @@ The following terminology is used:
 | Confirmed loss           | A sustained departure from an established state, satisfying the applicable loss criterion                            |
 | Recovery                 | The subsequent re-establishment of behaviour following its loss, where observed                                      |
 
-The distinction between onset and confirmation is important. Confirmation necessarily occurs after the onset of the behaviour when persistence over multiple observations is required.
+Confirmation necessarily occurs after the onset of the behaviour when persistence over multiple observations is required.
 
-The duration, termination and variability of established spans provide complementary indications of stability. A measure may attain a high value without remaining established for a significant period, whilst another may exhibit a lower but more persistent degree of organisation.
+The duration, termination and variability of established spans provide indications of stability. A measure may attain a high value without remaining established for a significant period, whilst another may exhibit a lower but more persistent degree of organisation.
 
 ### Milestones
 
@@ -78,9 +78,7 @@ See the [[Command Line Reference|Command-Line-Reference]] for parameter details.
 
 ### Group Dynamics
 
-Collective behaviour is not necessarily characterised by the formation of a single, persistent group. Groups may form, change membership, fragment, merge and undergo transitions in their internal organisation. The analysis therefore considers the population as a dynamic collection of groups whose identities and relationships evolve over time.
-
-Recorded group lifecycle, membership and behavioural events provide evidence of these changes with related events collected into _episodes_, representing potentially meaningful sequences of group activity rather than isolated observations.
+The analysis considers the population as a dynamic collection of groups whose identities and relationships evolve over time. Recorded group lifecycle, membership and behavioural events provide evidence of these changes with related events collected into _episodes_, representing potentially meaningful sequences of group activity rather than isolated observations.
 
 Examples include:
 
