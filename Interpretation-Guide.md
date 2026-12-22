@@ -1,6 +1,6 @@
 Experiment-level analysis brings together the results of multiple simulation runs, summarising and organising the data to reduce the volume of information requiring manual interpretation.
 
-This guide uses the quantitative analysis report to identify recurring patterns, understand differences between runs and choose what to investigate in replay. _ShoalSim_ can also generate a [rule-based interpretation](#automated-interpretation) (`interpretation.html`) from the same analysis results.
+This guide uses the quantitative analysis report to identify recurring patterns, understand differences between runs and choose what to investigate in replay. _ShoalSim_ can also generate a rule-based interpretation from the same analysis results.
 
 See the [[Experiment Analysis|Experiment-Analysis]] page for background information and definitions. The worked examples use the baseline experiment `001-baseline`. Its five 300 s runs use a simulation step of 0.05 s and record every 10 steps, giving a sample interval of 0.5 s. The analysis uses a settling threshold of 120 s.
 
