@@ -93,3 +93,31 @@ The CLI returns an exit code that can be used by scripts and automated workflows
 | `130`     | Execution was interrupted        |
 
 If a later stage fails, files successfully written by an earlier stage remain available. For example, if the simulation completes and the subsequent analysis fails, the saved run recording can be used to retry the analysis without re-running the simulation.
+
+## Cohort Analysis
+
+Cohort analysis follows a fixed set of fish through a recorded simulation, recalculating behavioural metrics such as polarisation and rotational order for those fish at each recorded sample. This allows an investigation of whether the same fish retain their organisation when groups merge or split.
+
+Cohort analysis requires _ShoalSim_ with the analysis dependencies. To install these in your Python environment, run the following from the root of a working copy of the project:
+
+```bash
+python -m pip install '.[analysis]'
+```
+
+To run cohort analysis, specify the `--analyse --cohort` (`-a -co`) command line options. For example, using run 03 of the baseline experiment as an example, run the following command to select the 44 fish in group G56 at 111.5 seconds in baseline run 03 and follow them from 110.5 to 111.5 seconds:
+
+```bash
+shoalsim-cli -a \
+    -co \
+    -rr data/experiments/001-baseline/03/recording.json \
+    -as data/experiments/001-baseline/03/analysis.xlsx \
+    -gr G56 \
+    -sn 111.5 \
+    -st 110.5 \
+    -en 111.5 \
+    -op data/experiments/001-baseline/03/g56.csv
+```
+
+In this example, the `-gr` and `-sn` define the cohort of interest to be the snapshot of those fish in group G56 at 111.5 s. The analysis calculates the metrics for each recorded sample between the start time, `-st`, and end time, `-en` and writes them to the CSV file specified by the `-op` argument.
+
+In addition to the cohort metrics CSV file, a list of fish indices for the cohort are written to `*.fish.txt`, in this case `data/experiments/001-baseline/03/g56.fish.txt`, and the selection and analysis settings are written to a companion JSON file, in this case `data/experiments/001-baseline/03/g56.json`.
