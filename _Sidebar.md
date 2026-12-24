@@ -82,6 +82,7 @@
 - [Analysing a Run Recording](Command-Line-Interface#analysing-a-run-recording)
 - [Running Simulation and Analysis Together](Command-Line-Interface#running-simulation-and-analysis-together)
 - [Exit Codes and Error Handling](Command-Line-Interface#exit-codes-and-error-handling)
+- [Cohort Analysis](Command-Line-Interface#cohort-analysis)
 
 ## [[Experiment Analysis|Experiment-Analysis]]
 
